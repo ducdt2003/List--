@@ -1,0 +1,6 @@
+bộ nhớ heap
+bộ nhớ stack
+kiểu dữ lieu
+jre, jvm,jdk
+oop là gì
+tính chất

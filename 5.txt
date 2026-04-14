@@ -1,0 +1,41 @@
+1- @RestController lấy yêu cầu từ người dung cho vào controller chỉ trả về json
+
+		@ResponseBody = @Controller + @ResponseBody	
+
+2- @Controller trả về giao diện và json 
+3- @GetMapping đường dẫn 
+4- @PathVariable con vớt chuyển kiểu dữ lieu
+5- @ResponseBody khi dùng @controller muốn api trả về dạng json thì dùng thêm @ResponseBody
+6- @ResponseStatus trả về cổng trạng thái
+	
+
+	@ResponseStatus(HttpStatus.CREATED) là 201 nghĩa là tạo mới thành công trên sever
+	@ResponseStatus(HttpStatus.OK) là 200 nghĩa là thành công
+	                                  204 là tạo thành ong mà không có du lieu trả về kiểu trả về
+
+7- ResponseEntity<?> là class đại diện cho 1 đối tượng response có thể chứa header reponbody
+8- @RequestMapping("/books") là đường dẫn chung thay thế cho @GetMapping
+
+
+9-  1. Bean là đối tượng, được sinh ra quản lý lắp ráp bởi IOC container
+
+     Dependence Inversion Principle -> SOLID Principles là nguyên lý lập trình
+     IOC (Inversion of Control) container đưa các phần phụ thuộc vào nơi nó lưu trử và sẽ tự động uca vào class nó cần
+     Dependence Injection (DI) -> quá trình ioc dua cai dối tượng vào trong class khác  khởi tọa class 
+   
+   2. Bean được tạo ra như thế nào
+    
+    - sữ dung các annotation đánh dấu lên class: Base @Component. Và các biến thể của nó như là 
+
+			@Service là thực hiện dịch vụ củaứng dụng
+			@Repository là các class giao tiếp với database
+			@Controller là tiếp nhận yêu cầu từ người dung 
+			@RestController là tiếp nhận yêu cầu từ người dung
+			@Configuration là cấu hình cho dụng
+    - sữ dung @Bean annotation trên method, method trả về  1 đối tượng,  @Bean được sữ dung trong class được đánh dấu là @Configuration
+
+
+  3. sữ dung bean như thế nào 
+	- Fielad-based Ịnjection
+	- Construtor-based Injection
+	- Setter-based Injecttion

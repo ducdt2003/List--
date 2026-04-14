@@ -1,0 +1,83 @@
+câu 1:Spring Framework là gì? 
+Spring Framework là một framework mã nguồn mở cho Java quản lý ứng dụng thông qua việc quản lý dependency (Dependency Injection) 
+câu 2:  
+IoC là nguyên lý trong đó Spring Container quản lý việc tạo và điều khiển các object thay vì lập trình viên. (Dependency Injection triển khia Ioc gọi đối tượng bên ngoài không cần tạo đối tượng bên trong nữa)
+3. Bean trong Spring là gì? Trình bày các cách để định nghĩa một Bean.
+Bean trong Spring là một object được Spring IoC (Inversion of Control) Container quản lý.
+4. Sự khác biệt giữa @Component, @Service, @Repository và @Controller là gì?
+@Component → dùng chung, không thuộc layer cụ thể
+@Service → tầng business (logic nghiệp vụ)
+@Repository → tầng data (truy cập database), có thêm xử lý exception
+@Controller → tầng web (xử lý request, trả về view)
+@RestController → giống Controller nhưng trả về JSON (API)
+5. Spring Boot Starters là gì? Kể tên một vài starters bạn đã sử dụng
+Spring Boot Starters là các dependency được đóng gói sẵn chỉ cần thêm vào pom.xml
+spring-boot-starter-web → xây dựng web/API
+spring-boot-starter-data-jpa → làm việc với database
+spring-boot-starter-security → bảo mật
+spring-boot-starter-test → test
+6. Giải thích cơ chế hoạt động Auto-Configuration của Spring Boot.
+Auto-Configuration là cơ chế trong Spring Boot giúp tự động cấu hình ứng dụng dựa trên các dependency
+
+7. Vòng đời của một Bean (Bean Lifecycle) trong Spring diễn ra như thế nào?
+Spring sẽ tạo bean, inject dependency, gọi hàm khởi tạo, sau đó bean được sử dụng và khi ứng dụng dừng thì bean sẽ bị hủy.
+8. Sự khác biệt giữa các scope của Bean (Singleton, Prototype, Request, Session)? Scope mặc định là gì?
+Singleton → 1 cho toàn app
+Prototype → mỗi lần gọi 1 cái mới
+Request → 1 request
+Session → 1 user
+
+12. @RestController khác gì so với @Controller?
+@Controller dùng để trả view, muốn trả JSON phải thêm @ResponseBody.
+@RestController thì mặc định trả JSON, không cần thêm.
+
+13. Các annotation @RequestMapping, @GetMapping, @PostMapping dùng để làm gì?
+các annotation dùng để định nghĩa API, giúp mapping URL và HTTP method tới các hàm xử lý trong controller.
+
+14. @PathVariable và @RequestParam khác nhau như thế nào?
+@PathVariable dùng để lấy giá trị từ URL path, còn @RequestParam dùng để lấy tham số từ query string.
+
+15. Trình bày luồng xử lý một HTTP Request trong Spring MVC
+Client → DispatcherServlet → HandlerMapping → HandlerAdapter → Controller → xử lý → View/JSON → Response
+DispatcherServlet giống như “trung tâm điều phối”, nhận request từ client rồi chuyển đến đúng controller để xử lý và trả response về.
+Request vào DispatcherServlet, nó tìm controller qua HandlerMapping, sau đó dùng HandlerAdapter để gọi controller, xử lý logic rồi trả về view hoặc JSON.
+
+16. @ControllerAdvice và @ExceptionHandler được sử dụng để làm gì? 
+@ControllerAdvice và @ExceptionHandler là hai annotation cực kỳ mạnh mẽ trong Spring, dùng để xử lý exception
+ExceptionHandler → bắt lỗi cụ thể 
+ControllerAdvice → áp dụng toàn app
+
+18. HTTP Status Code là gì? Nêu ý nghĩa của các code thường dùng.
+mã trạng thái
+1xx: Informational (Thông tin)
+2xx: Success (Thành công)
+3xx: Redirection (Chuyển hướng)
+4xx: Client Error (Lỗi phía Client)
+5xx: Server Error (Lỗi phía Server)
+19. So sánh việc xử lý bất đồng bộ trong Spring MVC bằng Callable và DeferredResult.
+Cả hai đều dùng để xử lý bất đồng bộ (async) trong Spring MVC
+Callable do Spring quản lý
+DeferredResult DeferredResult
+20. Trình bày hiểu biết của bạn về JpaRepositor.
+JpaRepository là interface trong Spring Data JPA cung cấp sẵn các phương thức để thao tác với database như CRUD mà không cần viết SQL.
+21. Sự khác biệt giữa save(), saveAndFlush() và flush() trong JpaRepository?
+save = lưu tạm
+flush = đẩy xuống DB
+saveAndFlush = làm cả 2
+
+22. Giải thích về @Transactional annotation. Các thuộc tính propagation và isolation của nó có ý nghĩa gì?
+@Transactional là annotation của Spring dùng để quản lý transaction. khi có vấn đề sãy ra thì sẽ rallback lại.
+Propagation = cách tạo transaction
+Isolation = cách đọc dữ liệu
+
+23. Phân biệt giữa Fetch Type LAZY và EAGER. Ưu và nhược điểm của từng loại là gì?
+LAZY chỉ tải dữ liệu khi được gọi (không cần dữ liệu liên quan)
+EAGER tải dữ liệu liên quan ngay lập tức (Dữ liệu luôn sẵn sàng)
+
+
+Code bình thường (web, API): 👉 dùng StringBuilder
+Xử lý đa luồng: 👉 dùng StringBuffer
+
+"static dùng để khai báo thành phần thuộc về class, còn final dùng để khai báo hằng số hoặc ngăn không cho thay đổi giá trị sau khi khởi tạo."
+static = thuộc về class, không thuộc về object
+final = không thể thay đổi

@@ -1,0 +1,6 @@
+Framework là một bộ khung cung cấp sẵn cấu trúc lập trình viên chỉ cần tập trung vào phát triển dự trên cái có sẵn
+
+Đặc điểm của Framework 
+Kết nối database
+Xử lý web
+Bảo mật (như Spring Security)

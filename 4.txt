@@ -1,0 +1,16 @@
+tight-coupling class phụ thuộc trực tiếp vào class khác
+
+loosely-coupled là cách ám chỉ việc làm giảm bớt sự phụ thuộc giữa các Class với nhau.
+
+Dependency Injection (DI) → đưa dối tượng vào class. cho class thành bean để ioc quản ly và nếu dung thì gọi thì ioc sẽ lấy ra đối tượng muốn gọi
+Dependency Injection là cách làm  để đạt mục tiêu loosely-coupled 
+DI → công cụ
+Loose Coupling → mục tiêu
+
+Constructor Injection, set Injection, interface Injection
+
+@Profile là một annotation dùng để chỉ định môi trường khi ứng dung chạy 
+
+Không dùng DI: BidvAtm là "chủ nợ", nó tự quyết định dùng loại máy in nào. Nếu muốn đổi máy in, bạn phải sửa code của BidvAtm.
+
+Có dùng DI (Code của bạn): BidvAtm đóng vai trò "người nhận". Nó chỉ nói: "Tôi cần một cái máy in (Printer), còn máy in hiệu gì, hoạt động ra sao thì bên ngoài (Spring) đưa cho tôi".
